@@ -62,7 +62,7 @@ jobs:
                 `- Decision date: ${r.decisionDate || 'Not supplied'}`,
                 `- Gender: **TO VERIFY — not identified by FIFA API**`,
                 `- Change type: ${item.change_type}`
-              ].join('\\n');
+              ].join('\n');
             });
             const body = [
               '## FIFA association change candidates',
@@ -74,7 +74,7 @@ jobs:
               'Download the `fifa-pending-review` CSV from this workflow run's Artifacts section.',
               '',
               'Source: FIFA Change of Association Platform API.'
-            ].join('\\n\\n');
+            ].join('\n\n');
             const date = new Date().toISOString().slice(0, 10);
             await github.rest.issues.create({
               owner: context.repo.owner,
