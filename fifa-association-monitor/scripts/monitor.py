@@ -123,6 +123,9 @@ def main():
         elif old_by_id[key] != current:
             changes.append({"change_type": "material_update", "record": current, "previous_record": old_by_id[key], "review_status": "needs_manual_review"})
 
+    # A per-run file lets GitHub Actions notify only about genuinely new candidates.
+    atomic_json_write(ROOT / "new_candidates.json", {"new_candidates": changes})
+
     try:
         queue = json.loads(QUEUE_PATH.read_text(encoding="utf-8")) if QUEUE_PATH.exists() else {"pending_review": []}
     except Exception as exc:
