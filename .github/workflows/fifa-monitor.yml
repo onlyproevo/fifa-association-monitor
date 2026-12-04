@@ -1,0 +1,44 @@
+name: FIFA association monitor
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run FIFA monitor
+        working-directory: fifa-association-monitor
+        run: python scripts/monitor.py
+
+      - name: Save updated baseline and review queue
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fifa-association-monitor/data/fifa_full_snapshot.json fifa-association-monitor/data/review_queue.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update FIFA association monitoring data"
+            git push
+          else
+            echo "No data-file changes to commit."
+          fi
+
+      - name: Upload review CSV
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fifa-pending-review
+          path: fifa-association-monitor/pending_review.csv
+          if-no-files-found: ignore
+          retention-days: 30
