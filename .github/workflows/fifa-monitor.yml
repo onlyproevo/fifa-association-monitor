@@ -50,13 +50,33 @@ jobs:
               core.info('No new candidates; no alert issue created.');
               return;
             }
+            const flags = {
+              ENG: '🏴', WAL: '🏴', SCO: '🏴', NIR: '🇬🇧', IRL: '🇮🇪',
+              USA: '🇺🇸', CAN: '🇨🇦', MEX: '🇲🇽', BRA: '🇧🇷', ARG: '🇦🇷',
+              FRA: '🇫🇷', GER: '🇩🇪', ESP: '🇪🇸', POR: '🇵🇹', ITA: '🇮🇹',
+              NED: '🇳🇱', BEL: '🇧🇪', SUI: '🇨🇭', AUT: '🇦🇹', DEN: '🇩🇰',
+              SWE: '🇸🇪', NOR: '🇳🇴', FIN: '🇫🇮', ISL: '🇮🇸', POL: '🇵🇱',
+              UKR: '🇺🇦', CRO: '🇭🇷', SRB: '🇷🇸', BIH: '🇧🇦', MNE: '🇲🇪',
+              ALB: '🇦🇱', MKD: '🇲🇰', GRE: '🇬🇷', TUR: '🇹🇷', ROU: '🇷🇴',
+              BUL: '🇧🇬', HUN: '🇭🇺', CZE: '🇨🇿', SVK: '🇸🇰', RUS: '🇷🇺',
+              JPN: '🇯🇵', KOR: '🇰🇷', CHN: '🇨🇳', AUS: '🇦🇺', NZL: '🇳🇿',
+              NGA: '🇳🇬', GHA: '🇬🇭', CIV: '🇨🇮', CMR: '🇨🇲', SEN: '🇸🇳',
+              MAR: '🇲🇦', ALG: '🇩🇿', TUN: '🇹🇳', EGY: '🇪🇬', RSA: '🇿🇦',
+              COD: '🇨🇩', MLI: '🇲🇱', TOG: '🇹🇬', KEN: '🇰🇪', UGA: '🇺🇬',
+              JAM: '🇯🇲', CRC: '🇨🇷', PAN: '🇵🇦', HON: '🇭🇳', GUA: '🇬🇹',
+              CHI: '🇨🇱', COL: '🇨🇴', URU: '🇺🇾', PAR: '🇵🇾', ECU: '🇪🇨',
+              PER: '🇵🇪', VEN: '🇻🇪', BOL: '🇧🇴', MAS: '🇲🇾', THA: '🇹🇭',
+              VIE: '🇻🇳', IDN: '🇮🇩', PHI: '🇵🇭', SIN: '🇸🇬', IND: '🇮🇳',
+              KSA: '🇸🇦', UAE: '🇦🇪', QAT: '🇶🇦', IRQ: '🇮🇶', IRN: '🇮🇷',
+              ISR: '🇮🇱', JOR: '🇯🇴', SYR: '🇸🇾', LBN: '🇱🇧'
+            };
             const lines = candidates.map((item, index) => {
               const r = item.record || {};
               const previous = item.previous_record || {};
               const former = (r.formerMa || []).join('; ') || 'Not supplied';
               return [
                 `### ${index + 1}. ${r.playerConcerned || 'Unknown player'}`,
-                `- Recorded nationality: ${r.nationalityName || 'Unknown'} (${r.nationalityCode || 'code unavailable'})`,
+                `- Recorded nationality: ${flags[r.nationalityCode] || '🌐'} ${r.nationalityName || 'Unknown'} (${r.nationalityCode || 'code unavailable'})`,
                 `- Previous association(s): ${former}`,
                 `- New association: ${r.newMa || 'Not supplied'}`,
                 `- Decision date: ${r.decisionDate || 'Not supplied'}`,
