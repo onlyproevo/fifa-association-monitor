@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   monitor:
@@ -35,6 +36,53 @@ jobs:
           else
             echo "No data-file changes to commit."
           fi
+
+
+      - name: Create alert issue when new candidates are detected
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const file = 'fifa-association-monitor/new_candidates.json';
+            const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+            const candidates = data.new_candidates || [];
+            if (candidates.length === 0) {
+              core.info('No new candidates; no alert issue created.');
+              return;
+            }
+            const lines = candidates.map((item, index) => {
+              const r = item.record || {};
+              const previous = item.previous_record || {};
+              const former = (r.formerMa || []).join('; ') || 'Not supplied';
+              return [
+                `### ${index + 1}. ${r.playerConcerned || 'Unknown player'}`,
+                `- Recorded nationality: ${r.nationalityName || 'Unknown'} (${r.nationalityCode || 'code unavailable'})`,
+                `- Previous association(s): ${former}`,
+                `- New association: ${r.newMa || 'Not supplied'}`,
+                `- Decision date: ${r.decisionDate || 'Not supplied'}`,
+                `- Gender: **TO VERIFY — not identified by FIFA API**`,
+                `- Change type: ${item.change_type}`
+              ].join('\\n');
+            });
+            const body = [
+              '## FIFA association change candidates',
+              '',
+              '**Manual review required. These are not confirmed male-player changes.** The FIFA API does not identify gender, and current clubs also need checking.',
+              '',
+              ...lines,
+              '',
+              'Review the attached workflow artifact `fifa-pending-review` for the CSV when available.',
+              '',
+              'Source: FIFA Change of Association Platform API.'
+            ].join('\\n\\n');
+            const date = new Date().toISOString().slice(0, 10);
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `⚽ FIFA changes detected — review required (${date})`,
+              body
+            });
+            core.info(`Created one alert issue for ${candidates.length} new candidate(s).`);
 
       - name: Upload review CSV
         if: always()
