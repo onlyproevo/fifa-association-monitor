@@ -71,7 +71,7 @@ jobs:
               '',
               ...lines,
               '',
-              'Download the `fifa-pending-review` CSV from this workflow run's Artifacts section.',
+              "Download the `fifa-pending-review` CSV from this workflow run's Artifacts section.",
               '',
               'Source: FIFA Change of Association Platform API.'
             ].join('\n\n');
