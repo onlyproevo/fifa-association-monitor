@@ -1,3 +1,18 @@
 {
-  "pending_review": []
+  "pending_review": [
+    {
+      "change_type": "new_record",
+      "record": {
+        "playerConcerned": "Elio Capradossi",
+        "nationalityName": "Uganda",
+        "nationalityCode": "UGA",
+        "formerMa": [
+          "Federazione Italiana Giuoco Calcio"
+        ],
+        "newMa": "Federation of Uganda Football Associations",
+        "decisionDate": "2026-12-09"
+      },
+      "review_status": "needs_manual_review"
+    }
+  ]
 }

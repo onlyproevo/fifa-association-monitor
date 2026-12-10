@@ -1,6 +1,16 @@
 {
   "content": [
     {
+      "playerConcerned": "Elio Capradossi",
+      "nationalityName": "Uganda",
+      "nationalityCode": "UGA",
+      "formerMa": [
+        "Federazione Italiana Giuoco Calcio"
+      ],
+      "newMa": "Federation of Uganda Football Associations",
+      "decisionDate": "2026-12-09"
+    },
+    {
       "playerConcerned": "Shane Thomas Lowry",
       "nationalityName": "Malaysia",
       "nationalityCode": "MAS",
@@ -2316,6 +2326,6 @@
       "decisionDate": "2025-01-07"
     }
   ],
-  "totalElements": 231,
+  "totalElements": 232,
   "totalPages": 1
 }
